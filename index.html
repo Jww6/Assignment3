@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf6ef">
+  <meta name="description" content="An emotional diary for drawing the colour of your day.">
+  <title>Emotion Diary</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="mood-wash" aria-hidden="true"></div>
+
+  <header>
+    <button id="musicButton">Sound off</button>
+    <audio id="music" src="audio/BGM.mp3" loop></audio>
+  </header>
+
+  <main>
+    <section id="cover" class="scene">
+    <h1>Your Emotion Diary</h1>
+    <h2>How are you feeling today?</h2>
+    <p>
+        Draw your feelings, write down your thoughts,
+        and record a little piece of your day now.
+    </p>
+    <button id="start" class="primary">Start</button>
+    </section>
+
+    <section id="colour" class="scene panel" hidden>
+      <h2>What color does today feel like?</h2>
+      <p class="lead">Choose the color that best represents your feeling today.</p>
+      <div id="moodColours" aria-label="Mood colours"></div>
+      <div class="actions"><button class="quiet" type="button" data-go="cover">← Cover</button></div>
+    </section>
+
+    <section id="draw" class="scene panel" hidden>
+      <div class="draw-heading">
+        <div><h2>Draw whatever you want and feel</h2><p class="lead">A line, a little doodle, or a whole page.</p></div>
+        <span class="mood-tag"><span class="mood-dot"></span><span data-mood-name></span></span>
+      </div>
+      <div class="drawing-sheet">
+        <div class="canvas-wrap">
+          <canvas id="drawing" width="1000" height="560" aria-label="Drawing canvas. Draw with a finger, pen or mouse.">
+            Your browser does not support canvas.
+          </canvas>
+          <span id="canvasHint" aria-hidden="true">Make a mark anywhere</span>
+        </div>
+        <div class="tools" role="group" aria-label="Drawing tools">
+          <div id="brushColours" role="group" aria-label="Brush colours"></div>
+         <input type="color" id="customColour" value="#a477aa" aria-label="Custom brush colour">
+          <label class="size" for="brushSize">Size <input type="range" id="brushSize" min="2" max="48" value="12"></label>
+          <div class="tool-actions">
+            <button type="button" class="tool" id="brush" aria-pressed="true">Brush</button>
+            <button type="button" class="tool" id="eraser" aria-pressed="false">Eraser</button>
+            <button type="button" class="tool" id="undo" disabled>Undo</button>
+            <button type="button" class="tool" id="clear" disabled>Clear</button>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="quiet" type="button" data-go="colour">← Change color</button>
+        <button class="primary" type="button" id="toNote">Continue <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section id="note" class="scene panel" hidden>
+      <h2>Write a little note to myself.</h2>
+      <p class="lead">Is there anything you’d like to remember about today?</p>
+      <div class="note-layout">
+        <figure class="mini-paper">
+          <img id="drawingPreview" alt="Your drawing">
+        </figure>
+        <div class="note-paper">
+          <label for="diaryText">Dear diary <span>(optional)</span></label>
+          <textarea id="diaryText" rows="5" placeholder="Today, I want to remember…" maxlength="420"></textarea>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="quiet" type="button" data-go="draw">← Drawing</button>
+        <button class="primary" id="seal">Save</button>
+      </div>
+    </section>
+
+    <section id="memory" class="scene panel" hidden>
+    <h2>Today, folded away.</h2>
+    <button id="envelope">
+        <img src="images/envelope.png" alt="Open your diary">
+        <p>Click to open your memory</p>
+    </button>
+    <article id="memoryCard" hidden>
+        <div class="memory-top">
+            <time id="memoryDate"></time>
+            <span>
+                <span class="mood-dot"></span>
+                <span data-mood-name></span>
+            </span>
+        </div>
+        <img id="memoryDrawing" alt="Your finished diary drawing">
+        <p id="memoryNote" hidden></p>
+    </article>
+    <div class="actions" id="memoryActions" hidden>
+        <button class="quiet" id="newEntry">← New entry</button>
+        <button class="primary" id="download">Save as PNG ↓</button>
+    </div>
+  </section>
+  </main>
+</body>
+
+</html>
